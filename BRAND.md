@@ -88,3 +88,7 @@ Wishes may be warm and on-brand ("пусть ваши идеи сбываютс�
 
 ## Prices (MANDATORY for replies, comments and DMs)
 Approved price list: **PRICES.md** in this repo. When anyone asks about price/cost/"how much", answer with the relevant "from" prices from PRICES.md, always add "+ VAT" and that monthly maintenance depends on project complexity, offer the free first consultation and WhatsApp/Telegram +34 641 387 122. Never invent other prices or discounts.
+
+## TikTok music (owner 2026-11-29: «этот вариант только для тикток и 4 раза в неделю»)
+- TikTok only, 4 posts a week (Thursday–Sunday, 15:30 Europe/Berlin): publish through Metricool with TikTok's licensed music — set tiktokData.autoAddMusic = true and upload the video WITHOUT our generated soundtrack (mux a silent track or no audio), so TikTok adds a licensed track that is not muted.
+- Instagram and Facebook keep our own generated music (tools/techno.py) as before — never add chart songs or copyrighted tracks to the video file.
