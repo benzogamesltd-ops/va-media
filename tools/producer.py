@@ -10,6 +10,8 @@ Styles:
   melodic_house  — 122-126 bpm, rolling offbeat bass, supersaw chords with sidechain pump, arpeggiated pluck lead,
                    riser into the drop, airy reverb
   liquid_dnb     — 172-176 bpm, two-step breakbeat, reese sub, lush pads, piano-like stabs
+  deep_house     — 120-122 bpm, swung hats, offbeat open hat, rolling sub, Rhodes chord stabs, low pads;
+                   --festive adds sleigh bells and a music-box (celesta) melody for the holiday season
   amapiano       — 112-114 bpm, signature log-drum slides, shaker 16ths, jazzy Rhodes-like chords
 Mix chain: per-voice EQ, sidechain ducking from the kick, stereo chorus on pads, FFT convolution reverb,
 bus glue compression, soft clip, -1 dBFS peak, seamless fade-in/out for looping reels.
@@ -18,7 +20,7 @@ Prints one line: style=… key=… bpm=… seed=…
 import argparse, wave, numpy as np
 
 SR = 44100
-STYLES = {"afro_house": (120, 124), "melodic_house": (122, 126), "liquid_dnb": (172, 176), "amapiano": (112, 114)}
+STYLES = {"deep_house": (120, 122), "afro_house": (120, 124), "melodic_house": (122, 126), "liquid_dnb": (172, 176), "amapiano": (112, 114)}
 NOTES = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"]
 
 def hz(m): return 440.0 * 2 ** ((m - 69) / 12)
@@ -156,6 +158,17 @@ def reese(m, dur):
     s = fft_filter(s, hi=420) + 0.6 * np.sin(2 * np.pi * hz(m) * t)
     return np.tanh(1.4 * s) * env(n, 0.01, 9, 1, 0.05, hold=dur - 0.05) * 0.5
 
+def jingle(rng, accent=1.0):  # sleigh bells: metallic partials + noise
+    n = int(0.12 * SR); t = np.arange(n) / SR
+    s = sum(np.sin(2 * np.pi * f * t + rng.random() * 6) for f in (5200, 6870, 8120, 9650)) / 4
+    s = s * env(n, 0.001, 0.035) + fft_filter(rng.standard_normal(n), lo=6000) * env(n, 0.001, 0.02) * 0.6
+    return s * 0.35 * accent
+
+def celesta(m, dur):  # bright music-box bell
+    n = int(dur * SR); t = np.arange(n) / SR
+    s = np.sin(2 * np.pi * hz(m) * t) + 0.35 * np.sin(2 * np.pi * hz(m) * 4.0 * t) * np.exp(-t * 9) + 0.2 * np.sin(2 * np.pi * hz(m) * 2.76 * t) * np.exp(-t * 6)
+    return s * env(n, 0.002, 0.7) * 0.4
+
 def riser(rng, dur):
     n = int(dur * SR); t = np.arange(n) / SR
     x = rng.standard_normal(n)
@@ -205,7 +218,7 @@ def glue(x, thr=0.5, ratio=3.0):
     return x * g[:, None]
 
 # ---------- arrangement ----------
-def render(style, dur, seed, bpm=None, drop=None, outro=None):
+def render(style, dur, seed, bpm=None, drop=None, outro=None, festive=False):
     rng = np.random.default_rng(seed)
     lo, hi = STYLES[style]
     bpm = bpm or int(rng.integers(lo, hi + 1))
@@ -235,7 +248,17 @@ def render(style, dur, seed, bpm=None, drop=None, outro=None):
         deg = prog[b % 4]
         full = t0 >= drop - 1e-6 and t0 < outro
         ch = chord(deg)
-        if style in ("afro_house", "melodic_house", "amapiano"):
+        if style == "deep_house":
+            for q in range(4):
+                if full or q % 2 == 0:
+                    place(drums, k_s, t0 + q * beat, 0, 0.95); kicks.append(t0 + q * beat)
+            for q in (1, 3): place(drums, cl, t0 + q * beat, 0.05, 0.45 if full else 0.25)
+            for i in range(16):
+                ti = t0 + i * s16 + (0.018 if i % 2 else 0)
+                if i % 4 == 2: place(drums, hat(rng, True), ti, 0.3, 0.2)
+                elif full: place(drums, hat(rng), ti, -0.3, 0.06 + 0.03 * (i % 4 == 0))
+                if festive and (full or i % 2 == 0): place(drums, jingle(rng, 1.2 if i % 4 == 0 else 0.7), ti, 0.45 * (1 if i % 2 else -1), 0.9)
+        elif style in ("afro_house", "melodic_house", "amapiano"):
             for q in range(4):
                 tq = t0 + q * beat
                 if full or (style == "amapiano" and q % 2 == 0):
@@ -262,7 +285,10 @@ def render(style, dur, seed, bpm=None, drop=None, outro=None):
             for i in range(8): place(drums, hat(rng), t0 + i * 2 * s16, 0.2, 0.18 if full else 0.1)
 
         bm = key_m + minor[deg % 7]
-        if style == "melodic_house":
+        if style == "deep_house":
+            for tt, ln, oc in ((0.5, 0.4, 0), (1.5, 0.3, 0), (1.75, 0.2, 12), (2.5, 0.4, 0), (3.5, 0.3, 0), (3.75, 0.2, 7)):
+                place(bass, sub(bm + oc, ln * beat), t0 + tt * beat, 0, 0.85)
+        elif style == "melodic_house":
             for q in range(4):
                 place(bass, sub(bm, beat * 0.45), t0 + q * beat + beat / 2, 0, 0.8)
         elif style == "afro_house":
@@ -277,7 +303,17 @@ def render(style, dur, seed, bpm=None, drop=None, outro=None):
             place(bass, reese(bm, bar), t0, 0, 0.6)
 
         # harmony
-        if style == "melodic_house":
+        if style == "deep_house":
+            place(music, pad(ch[:4], bar, rng, cutoff=900 if not full else 1500), t0, 0, 0.55)
+            for tt in (0.75, 1.5, 2.75, 3.5):  # filtered chord stabs
+                for m in ch[:4]:
+                    place(music, keys(m, beat * 0.55), t0 + tt * beat, 0.15, 0.55)
+            if festive:
+                mel = [ch[2] + 24, ch[1] + 24, ch[0] + 24, ch[4] + 12, ch[2] + 24, ch[3] + 24]
+                for j, tt in enumerate((0, 0.75, 1.5, 2, 3, 3.5)):
+                    if full or j < 3:
+                        place(music, celesta(mel[(j + b) % 6], beat * 1.5), t0 + tt * beat, 0.3 if j % 2 else -0.3, 0.55)
+        elif style == "melodic_house":
             for q in range(4):
                 place(music, supersaw(ch[0], beat * 0.9, rng, cutoff=2200 if not full else 4500)
                       + supersaw(ch[1], beat * 0.9, rng, cutoff=2200 if not full else 4500)
@@ -336,14 +372,14 @@ def main():
     ap.add_argument("out", nargs="?"); ap.add_argument("--style", default="afro_house")
     ap.add_argument("--dur", type=float, default=24); ap.add_argument("--seed", type=int, default=1)
     ap.add_argument("--bpm", type=int); ap.add_argument("--drop", type=float); ap.add_argument("--outro", type=float)
-    ap.add_argument("--list", action="store_true")
+    ap.add_argument("--list", action="store_true"); ap.add_argument("--festive", action="store_true")
     a = ap.parse_args()
     if a.list: print(" ".join(STYLES)); return
-    mix, bpm, key = render(a.style, a.dur, a.seed, a.bpm, a.drop, a.outro)
+    mix, bpm, key = render(a.style, a.dur, a.seed, a.bpm, a.drop, a.outro, a.festive)
     pcm = (mix * 32767).astype("<i2")
     with wave.open(a.out, "wb") as w:
         w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes(pcm.tobytes())
-    print(f"style={a.style} engine=producer key={key} bpm={bpm} seed={a.seed}")
+    print(f"style={a.style}{' festive' if a.festive else ''} engine=producer key={key} bpm={bpm} seed={a.seed}")
 
 if __name__ == "__main__":
     main()

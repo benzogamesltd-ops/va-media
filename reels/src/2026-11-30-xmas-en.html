@@ -1,0 +1,97 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1080px;height:1920px;overflow:hidden;font-family:Inter,Arial,sans-serif;color:#F7F3E8;position:relative;
+background:radial-gradient(900px 900px at 50% 62%,#0F5132 0%,#08321F 45%,#04170F 80%)}
+.grain{position:absolute;inset:0;opacity:.12;mix-blend-mode:overlay;pointer-events:none;z-index:60;
+background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='300' height='300' filter='url(%23n)'/></svg>")}
+.snow i{position:absolute;top:-20px;border-radius:50%;background:#fff;opacity:.85;animation:fall linear infinite;z-index:55}
+@keyframes fall{to{transform:translate(60px,1980px)}}
+.tree{position:absolute;left:190px;top:820px;width:700px;height:900px;z-index:2;animation:sway 24s ease-in-out infinite}
+@keyframes sway{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}
+.tree line{stroke:rgba(253,230,138,.45);stroke-width:2.5}
+.tree circle{animation:tw 2.4s ease-in-out infinite}
+.tree circle:nth-child(3n){animation-delay:-.8s}.tree circle:nth-child(3n+1){animation-delay:-1.6s}
+@keyframes tw{0%,100%{opacity:1}50%{opacity:.45}}
+.star{position:absolute;left:470px;top:740px;width:140px;height:140px;border-radius:50%;z-index:3;background:radial-gradient(circle at 38% 35%,#FFF7DE,#FFC15E 45%,#F07A1A);box-shadow:0 0 110px rgba(255,193,94,.95);display:flex;align-items:center;justify-content:center;font:900 54px Montserrat,sans-serif;color:#3B1D00;animation:sg 1.8s ease-in-out infinite}
+@keyframes sg{0%,100%{box-shadow:0 0 80px rgba(255,193,94,.75)}50%{box-shadow:0 0 160px rgba(255,193,94,1)}}
+.sc{position:absolute;inset:0;opacity:0;animation-duration:24s;animation-iteration-count:infinite;animation-timing-function:linear;z-index:10}
+.s1{opacity:1;animation-name:a1}.s2{animation-name:a2}.s3{animation-name:a3}.s4{animation-name:a4}.s5{animation-name:a5}
+@keyframes a1{0%,17.7%{opacity:1}19%,98.7%{opacity:0}100%{opacity:1}}
+@keyframes a2{0%,17.7%{opacity:0}19%,41.9%{opacity:1}43.2%,100%{opacity:0}}
+@keyframes a3{0%,41.9%{opacity:0}43.2%,63.5%{opacity:1}64.8%,100%{opacity:0}}
+@keyframes a4{0%,63.5%{opacity:0}64.8%,81.9%{opacity:1}83.2%,100%{opacity:0}}
+@keyframes a5{0%,81.9%{opacity:0}83.2%,98.7%{opacity:1}100%{opacity:0}}
+.kick{position:absolute;top:200px;left:0;right:0;text-align:center;font:600 30px Inter,sans-serif;letter-spacing:12px;color:#FDE68A}
+h1{position:absolute;top:280px;left:50px;right:50px;text-align:center;font:200 112px/1.02 Montserrat,sans-serif;letter-spacing:-3px;text-shadow:0 8px 40px rgba(0,0,0,.5)}
+h1 b{font-weight:800;background:linear-gradient(180deg,#FFF6D8,#FDE68A 50%,#D4A437);-webkit-background-clip:text;color:transparent}
+h1 i{font-style:normal;font-weight:800;color:#F87171}
+.panel{position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,23,15,.9) 0%,rgba(4,23,15,.72) 45%,rgba(4,23,15,.25) 75%,transparent 100%);z-index:9}
+.chat{position:absolute;left:100px;right:100px;top:680px;display:flex;flex-direction:column;gap:28px}
+.m{max-width:82%;padding:26px 32px;border-radius:30px;font:600 48px/1.2 Inter,sans-serif;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+.m small{display:block;font:700 24px Inter,sans-serif;letter-spacing:3px;opacity:.7;margin-bottom:6px}
+.me{background:#F7F3E8;color:#08321F;align-self:flex-start;border-bottom-left-radius:8px}
+.ai{background:linear-gradient(135deg,#FDE68A,#D4A437);color:#2A1C00;align-self:flex-end;border-bottom-right-radius:8px;animation:float 2.6s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.langs{position:absolute;left:80px;right:80px;top:680px;display:flex;flex-wrap:wrap;gap:22px;justify-content:center}
+.langs span{font:800 54px Montserrat,sans-serif;padding:20px 34px;border-radius:26px;background:rgba(255,255,255,.08);border:2px solid rgba(253,230,138,.5);animation:float 3s ease-in-out infinite}
+.langs span:nth-child(2n){animation-delay:-1.5s;border-color:rgba(248,113,113,.6)}
+.gift{position:absolute;left:390px;top:700px;width:300px;height:260px;z-index:10;animation:hop 1.6s ease-in-out infinite}
+@keyframes hop{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-18px) rotate(2deg)}}
+.dim{position:absolute;inset:0;background:rgba(4,23,15,.55);z-index:9}
+.s5 .hh{position:absolute;top:960px;left:0;right:0;text-align:center;font:200 92px/1.05 Montserrat,sans-serif;z-index:11}
+.s5 .hh b{font-weight:800;background:linear-gradient(180deg,#FFF6D8,#FDE68A 50%,#D4A437);-webkit-background-clip:text;color:transparent}
+.s5 .n{position:absolute;top:1170px;left:0;right:0;text-align:center;font:800 64px Montserrat,sans-serif;z-index:11}
+.s5 .p{position:absolute;top:1260px;left:0;right:0;text-align:center;font:600 40px Inter,sans-serif;color:#FDE68A;z-index:11}
+.s5 .u{position:absolute;top:1340px;left:0;right:0;text-align:center;font:800 54px Inter,sans-serif;z-index:11}
+.s5 .bigstar{position:absolute;left:390px;top:620px;width:300px;height:300px;border-radius:50%;z-index:11;background:radial-gradient(circle at 38% 35%,#FFF7DE,#FFC15E 45%,#F07A1A);box-shadow:0 0 150px rgba(255,193,94,.95);display:flex;align-items:center;justify-content:center;font:900 110px Montserrat,sans-serif;color:#3B1D00}
+.s5 .bigstar::before{content:"";position:absolute;left:30px;top:-118px;width:210px;height:190px;transform:rotate(-14deg);
+background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 90'><path d='M14 70 C22 36 44 10 70 8 C80 8 88 16 92 30 C84 24 76 24 70 30 C66 44 70 58 80 70 Z' fill='%23D7262F'/><rect x='6' y='64' width='84' height='20' rx='10' fill='%23FFFFFF'/><circle cx='92' cy='32' r='10' fill='%23FFFFFF'/></svg>") no-repeat center/contain}
+</style></head><body>
+<svg class="tree" viewBox="0 0 700 900">
+ <g id="L"></g>
+</svg>
+<div class="star notranslate">VA</div>
+<div class="sc s1">
+ <div class="kick">DECEMBER 24 · 23:00</div>
+ <h1>Closed for<br><b>Christmas?</b><br>Your AI <i>isn't.</i></h1>
+</div>
+<div class="sc s2"><div class="panel"></div>
+ <div class="kick" style="z-index:10">AI AGENT · ON DUTY</div>
+ <h1 style="z-index:10">Answers<br><b>24/7.</b></h1>
+ <div class="chat" style="z-index:10">
+  <div class="m me"><small>CUSTOMER · 23:12</small>Open on Dec 26?</div>
+  <div class="m ai"><small>AI AGENT · 23:12</small>Yes, from 10:00 🎄 Book a table?</div>
+ </div>
+</div>
+<div class="sc s3"><div class="panel"></div>
+ <div class="kick" style="z-index:10">GUESTS FROM EVERYWHERE</div>
+ <h1 style="z-index:10">Every<br><b>language.</b></h1>
+ <div class="langs" style="z-index:10"><span>EN</span><span>DE</span><span>ES</span><span>RU</span></div>
+</div>
+<div class="sc s4"><div class="panel"></div>
+ <div class="kick" style="z-index:10">HOLIDAY MODE</div>
+ <h1 style="z-index:10">You celebrate.<br><b>It works.</b></h1>
+ <svg class="gift" viewBox="0 0 300 260"><rect x="30" y="100" width="240" height="150" rx="16" fill="#D7262F"/><rect x="18" y="70" width="264" height="50" rx="12" fill="#B3121F"/><rect x="135" y="70" width="30" height="180" fill="#FDE68A"/><rect x="18" y="88" width="264" height="16" fill="#FDE68A" opacity=".0"/><path d="M150 70 C110 20 60 40 90 70 Z M150 70 C190 20 240 40 210 70 Z" fill="#FDE68A"/></svg>
+</div>
+<div class="sc s5"><div class="dim"></div>
+ <div class="bigstar notranslate">VA</div>
+ <div class="hh">Happy<br><b>Holidays</b></div>
+ <div class="n">VA Corporation</div>
+ <div class="p">AI agents from €490 + VAT</div>
+ <div class="u">va-corporation.github.io</div>
+</div>
+<div class="snow" id="snow"></div>
+<div class="grain"></div>
+<script>
+// node-network Christmas tree (static geometry, CSS animates twinkle)
+const g=document.getElementById('L'),pts=[];const rows=9;
+for(let r=0;r<rows;r++){const y=60+r*92,w=40+r*72,n=r+1;for(let k=0;k<n;k++){const x=350+(n===1?0:(k/(n-1)-.5)*w);pts.push([x,y,r])}}
+const ns='http://www.w3.org/2000/svg';
+pts.forEach((p,i)=>pts.forEach((q,j)=>{if(j>i&&Math.abs(q[2]-p[2])===1&&Math.abs(q[0]-p[0])<95){const l=document.createElementNS(ns,'line');l.setAttribute('x1',p[0]);l.setAttribute('y1',p[1]);l.setAttribute('x2',q[0]);l.setAttribute('y2',q[1]);g.appendChild(l)}}));
+const cols=['#FDE68A','#F87171','#86EFAC','#FFFFFF','#FBBF24'];
+pts.forEach((p,i)=>{const c=document.createElementNS(ns,'circle');c.setAttribute('cx',p[0]);c.setAttribute('cy',p[1]);c.setAttribute('r',i%4?11:16);c.setAttribute('fill',cols[i%5]);c.setAttribute('style','filter:drop-shadow(0 0 12px '+cols[i%5]+')');g.appendChild(c)});
+const tr=document.createElementNS(ns,'rect');tr.setAttribute('x',320);tr.setAttribute('y',830);tr.setAttribute('width',60);tr.setAttribute('height',60);tr.setAttribute('rx',8);tr.setAttribute('fill','#7C4A1E');g.appendChild(tr);
+const s=document.getElementById('snow');for(let i=0;i<46;i++){const e=document.createElement('i');const z=4+(i*7)%10;e.style.cssText=`left:${(i*53)%1080}px;width:${z}px;height:${z}px;animation-duration:${8+(i*13)%8}s;animation-delay:-${(i*31)%16}s;opacity:${.5+(i%5)/10}`;s.appendChild(e)}
+</script>
+</body></html>
