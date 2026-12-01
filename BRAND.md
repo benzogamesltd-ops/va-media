@@ -92,3 +92,10 @@ Approved price list: **PRICES.md** in this repo. When anyone asks about price/co
 ## TikTok music (owner 2026-11-29: «этот вариант только для тикток и 4 раза в неделю»)
 - TikTok only, 4 posts a week (Thursday–Sunday, 15:30 Europe/Berlin): publish through Metricool with TikTok's licensed music — set tiktokData.autoAddMusic = true and upload the video WITHOUT our generated soundtrack (mux a silent track or no audio), so TikTok adds a licensed track that is not muted.
 - Instagram and Facebook keep our own generated music (tools/techno.py) as before — never add chart songs or copyrighted tracks to the video file.
+
+## Holiday reels style (owner request 2026-12-01, until ~8 Jan)
+- Colours: Christmas red #C8102E, pine green #0B6B3A, snow white, small gold accents #E5C46B.
+- Backgrounds: REALISTIC (not cartoon) New Year / Christmas characters and scenes — Santa, reindeer, sleigh, fireplace, snowy forest. Sources: Canva generate-image (photoreal) or Unsplash (free licence). Never copyrighted characters.
+- Music: light, cheerful festive pop with sleigh bells, Jingle-Bells style. Our own arrangement: `python3 tools/jingle.py OUT.wav --key 2` (public-domain melody, 1857), 24 s at 160 bpm.
+- Goal: viral, story-driven hooks (POV format, twist ending), fast cuts — not "corporate slideshow".
+- Note: workspace proxy blocks Canva/Unsplash image hosts unless the owner allows export-download.canva.com, media.canva.com, images.unsplash.com in claude.ai Settings → Capabilities.
