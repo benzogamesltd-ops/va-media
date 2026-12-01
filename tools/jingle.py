@@ -44,7 +44,7 @@ def main():
     x=glue(x,thr=0.45,ratio=2.5)
     x=x[:int(64*b*SR)]
     f=int(0.6*SR);x[-f:]*=np.linspace(1,0,f)[:,None];x[:int(.01*SR)]*=np.linspace(0,1,int(.01*SR))[:,None]
-    x=np.tanh(x*1.1);x*=0.89/np.max(np.abs(x))
+    x*=0.2/np.sqrt((x**2).mean());x=np.tanh(x*1.0);x*=min(1,0.89/np.max(np.abs(x)))
     with wave.open(a.out,"wb") as w:
         w.setnchannels(2);w.setsampwidth(2);w.setframerate(SR);w.writeframes((x*32767).astype("<i2").tobytes())
     print(f"jingle bells pop bpm={a.bpm} key={k} dur={64*b:.1f}s")
