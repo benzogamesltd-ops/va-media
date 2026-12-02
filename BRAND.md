@@ -104,3 +104,7 @@ Approved price list: **PRICES.md** in this repo. When anyone asks about price/co
 - Reels must not look dark: average luma ≥ 90/255. Night scenes stay readable (lifted shadows), no near-black backgrounds.
 - Keep the left/right edges of the frame colourful (brand purple/gold/red-green), never black: Facebook desktop fills the side bars with the colour of the video edges, so dark edges = black bars.
 - Quick fix for an existing video: ffmpeg -vf "curves=all='0/0 0.25/0.40 0.6/0.78 1/1',eq=saturation=1.15:contrast=1.03"
+
+## Owner rules 2026-12-02
+- No clock/time labels on reels (no "23:47", no "CUSTOMER · 23:48", no "AI AGENT · 07:02" chips). Use sender labels without time, e.g. "CUSTOMER", "AI AGENT".
+- TikTok: always add music from TikTok's licensed library (autoAddMusic) — music is required there.
