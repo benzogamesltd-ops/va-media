@@ -1,0 +1,78 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1080px;height:1920px;overflow:hidden;position:relative;font-family:Montserrat,Inter,Arial,sans-serif;color:#fff;background:#C8102E}
+.sc{position:absolute;inset:0;opacity:0;animation-duration:24s;animation-timing-function:linear;animation-fill-mode:both}
+.ph{position:absolute;inset:0;background-size:cover;background-position:center;animation-duration:24s;animation-timing-function:linear;animation-fill-mode:both}
+.s1{animation-name:v1}.s2{animation-name:v2}.s3{animation-name:v3}.s4{animation-name:v4}.s5{animation-name:v5}
+@keyframes v1{0%,16.4%{opacity:1}17%,100%{opacity:0}}
+@keyframes v2{0%,16.4%{opacity:0}17%,33%{opacity:1}33.6%,100%{opacity:0}}
+@keyframes v3{0%,33%{opacity:0}33.6%,62.2%{opacity:1}62.8%,100%{opacity:0}}
+@keyframes v4{0%,62.2%{opacity:0}62.8%,82.9%{opacity:1}83.5%,100%{opacity:0}}
+@keyframes v5{0%,82.9%{opacity:0}83.5%,100%{opacity:1}}
+.z1{animation-name:k1}.z2{animation-name:k2}.z3{animation-name:k3}.z4{animation-name:k4}
+@keyframes k1{0%{transform:scale(1.04)}17%{transform:scale(1.13)}100%{transform:scale(1.13)}}
+@keyframes k2{0%,17%{transform:scale(1.12) translateX(20px)}33.6%,100%{transform:scale(1.03) translateX(-10px)}}
+@keyframes k3{0%,33.6%{transform:scale(1.03)}62.8%,100%{transform:scale(1.12)}}
+@keyframes k4{0%,62.8%{transform:scale(1.13)}83.5%,100%{transform:scale(1.03)}}
+.shade{position:absolute;left:0;right:0;top:0;height:900px;background:linear-gradient(180deg,rgba(40,0,8,.55),rgba(40,0,8,.25) 60%,transparent)}
+.shadeb{position:absolute;left:0;right:0;bottom:0;height:1000px;background:linear-gradient(0deg,rgba(0,25,12,.55),transparent)}
+.pill{display:inline-block;font:900 44px Montserrat,sans-serif;padding:12px 30px;border-radius:50px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.red{background:#C8102E}.green{background:#0B6B3A}.grey{background:rgba(60,60,70,.85)}.gold{background:#E5C46B;color:#3A2400}
+h1{font:900 104px/1.02 Montserrat,sans-serif;text-shadow:0 6px 28px rgba(0,0,0,.55);letter-spacing:-2px}
+.top{position:absolute;left:64px;right:64px;top:170px}
+.top h1{margin-top:26px}
+.pop{opacity:0;animation:pop 24s linear both}
+@keyframes pop{0%{opacity:0;transform:translateY(40px) scale(.9)}100%{opacity:1;transform:none}}
+.chat{position:absolute;left:56px;right:56px;bottom:170px;display:flex;flex-direction:column;gap:22px}
+.b{max-width:82%;padding:24px 32px;border-radius:34px;font:700 46px/1.22 Inter,sans-serif;box-shadow:0 16px 40px rgba(0,0,0,.35)}
+.b small{display:block;font:800 22px Inter,sans-serif;letter-spacing:3px;opacity:.7;margin-bottom:6px}
+.me{align-self:flex-end;background:#fff;color:#111;border-bottom-right-radius:8px}
+.bot{align-self:flex-start;background:#2AABEE;color:#fff;border-bottom-left-radius:8px}
+.btns{align-self:flex-start;display:flex;gap:14px;flex-wrap:wrap;max-width:95%}
+.btns span{background:#fff;color:#1A6FA8;font:800 38px Inter,sans-serif;padding:16px 24px;border-radius:24px;border:3px solid #2AABEE}
+.btns span.sel{background:#2AABEE;color:#fff}
+.snow i{position:absolute;top:-20px;border-radius:50%;background:#fff;animation:fall linear infinite}
+@keyframes fall{to{transform:translate(60px,1980px)}}
+.end{position:absolute;inset:0;background:radial-gradient(900px 700px at 50% 30%,#E0303F,transparent 65%),linear-gradient(160deg,#C8102E,#9E0B22 45%,#0B6B3A)}
+.logo{position:absolute;left:390px;top:330px;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle at 38% 32%,#FFF7DE,#F3DC8E 45%,#C9A13F);box-shadow:0 0 120px rgba(255,215,120,.9);display:flex;align-items:center;justify-content:center;font:900 120px Montserrat;color:#5A3A00}
+.ct{position:absolute;left:50px;right:50px;text-align:center}
+</style></head><body>
+<!-- S1 -->
+<div class="sc s1"><div class="ph z1" style="background-image:url(p1.jpg)"></div><div class="shade"></div>
+<div class="top"><span class="pill red">She messaged 2 flower shops 💐</span><h1>Only one<br>answered.</h1></div></div>
+<!-- S2 -->
+<div class="sc s2"><div class="ph z2" style="background-image:url(p2.jpg)"></div><div class="shade"></div><div class="shadeb"></div>
+<div class="top"><span class="pill grey" style="font-size:64px">🥀</span><h1>Too busy<br>to reply… 📵</h1></div>
+<div class="chat"><div class="b me pop" style="animation-delay:-19s;animation-duration:.01s"><small>CUSTOMER</small>Red roses for tomorrow?</div>
+<div class="b bot pop" style="background:rgba(90,90,100,.9);animation-name:p2"><small>🥀</small>Seen. No answer. 😶</div></div></div>
+<!-- S3 -->
+<div class="sc s3"><div class="ph z3" style="background-image:url(p3.jpg)"></div><div class="shade"></div><div class="shadeb"></div>
+<div class="top"><span class="pill green">💐 Telegram bot 🤖</span><h1 style="font-size:92px">Answers<br>in 2 seconds.</h1></div>
+<div class="chat">
+<div class="b me q1"><small>CUSTOMER</small>Red roses for tomorrow?</div>
+<div class="b bot q2"><small>AI BOT</small>Hi! 💐 Pick a bouquet:</div>
+<div class="btns q3"><span>🌹 Classic 39€</span><span class="sel">🎄 Winter 49€</span><span>✨ Deluxe 69€</span></div>
+<div class="b bot q4"><small>AI BOT</small>Done ✅ Delivery tomorrow. Pay by card 👇</div></div></div>
+<!-- S4 -->
+<div class="sc s4"><div class="ph z4" style="background-image:url(p4.jpg)"></div><div class="shade"></div>
+<div class="top"><h1>Guess who<br>got the order? 😉</h1><div style="margin-top:34px"><span class="pill red" style="font-size:60px">Be the 💐 one.</span></div></div></div>
+<!-- S5 -->
+<div class="sc s5"><div class="end"></div><div class="logo">VA</div>
+<div class="ct" style="top:720px;font:900 92px/1.05 Montserrat;text-shadow:0 6px 30px rgba(0,0,0,.4)">Your Telegram bot<br>from 190 € 🤖</div>
+<div class="ct" style="top:1000px;font:900 70px Montserrat">VA Corporation</div>
+<div class="ct" style="top:1100px;font:700 40px Montserrat;color:#FFE8A3;letter-spacing:2px">Bots · AI agents · for small business</div>
+<div class="ct" style="top:1210px;left:190px;right:190px;font:800 44px Montserrat;background:#fff;color:#C8102E;border-radius:60px;padding:22px 0">va-corporation.github.io</div></div>
+<div class="snow" id="snow"></div>
+<style>
+/* chat timing within global 24s timeline */
+.q1,.q2,.q3,.q4{opacity:0;animation:24s linear both}
+.q1{animation-name:a1}.q2{animation-name:a2}.q3{animation-name:a3}.q4{animation-name:a4}
+@keyframes a1{0%,36%{opacity:0;transform:translateY(40px)}37.5%,100%{opacity:1;transform:none}}
+@keyframes a2{0%,42%{opacity:0;transform:translateY(40px)}43.5%,100%{opacity:1;transform:none}}
+@keyframes a3{0%,48%{opacity:0;transform:translateY(40px)}49.5%,100%{opacity:1;transform:none}}
+@keyframes a4{0%,55%{opacity:0;transform:translateY(40px)}56.5%,100%{opacity:1;transform:none}}
+@keyframes p2{0%,24%{opacity:0;transform:translateY(40px)}25.5%,100%{opacity:1;transform:none}}
+.s2 .me{opacity:1;animation:none}
+</style>
+<script>const s=document.getElementById('snow');for(let i=0;i<50;i++){const e=document.createElement('i');const z=5+(i*7)%11;e.style.cssText=`left:${(i*67)%1080}px;width:${z}px;height:${z}px;animation-duration:${9+(i*13)%8}s;animation-delay:-${(i*31)%16}s;opacity:${.5+(i%5)/10}`;s.appendChild(e)}</script>
+</body></html>
