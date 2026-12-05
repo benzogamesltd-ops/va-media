@@ -108,3 +108,6 @@ Approved price list: **PRICES.md** in this repo. When anyone asks about price/co
 ## Owner rules 2026-12-02
 - No clock/time labels on reels (no "23:47", no "CUSTOMER · 23:48", no "AI AGENT · 07:02" chips). Use sender labels without time, e.g. "CUSTOMER", "AI AGENT".
 - TikTok: always add music from TikTok's licensed library (autoAddMusic) — music is required there.
+
+## Site rule (05.12)
+Every published reel is added to va-corporation.github.io videos/data.json (newest first) and the site rebuilt with tools/build.py: it appears in the AI video agent section strip, the phone mock-up and /videos/.
