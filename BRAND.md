@@ -111,3 +111,10 @@ Approved price list: **PRICES.md** in this repo. When anyone asks about price/co
 
 ## Site rule (05.12)
 Every published reel is added to va-corporation.github.io videos/data.json (newest first) and the site rebuilt with tools/build.py: it appears in the AI video agent section strip, the phone mock-up and /videos/.
+
+## Pacing rule (06.12, owner)
+- Reel length: minimum 20 s (20-25 s).
+- No fast cuts: each scene/screen at least 3.5 s, and never shorter than 1 s + 0.35 s per word of on-screen text (whichever is longer). Max 5-6 scenes per reel.
+- Smooth transitions (0.4-0.6 s), no flashing image changes.
+- Hook: first frame already shows motion + the full hook text; story/character over plain price lists; prices and link only on the final card and in the caption.
+- Analytics (Supermetrics, 06.12): story/character reels (Santa, flower shop) hold 3-4x longer than service/price reels; TikTok gives ~10x Instagram reach.
