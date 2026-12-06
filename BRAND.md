@@ -118,3 +118,6 @@ Every published reel is added to va-corporation.github.io videos/data.json (newe
 - Smooth transitions (0.4-0.6 s), no flashing image changes.
 - Hook: first frame already shows motion + the full hook text; story/character over plain price lists; prices and link only on the final card and in the caption.
 - Analytics (Supermetrics, 06.12): story/character reels (Santa, flower shop) hold 3-4x longer than service/price reels; TikTok gives ~10x Instagram reach.
+
+## Palette change (06.12, owner)
+From now on reels use a RED + WHITE palette: red #C8102E (deep #9E0B22), white #FFFFFF / snow #F7F7F7, gold #E5C46B only as a small accent. No green backgrounds, no green frame stripes (candy-cane red/white frame instead). Supersedes the red/green/white/gold holiday palette above.
