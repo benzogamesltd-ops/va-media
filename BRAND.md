@@ -121,3 +121,4 @@ Every published reel is added to va-corporation.github.io videos/data.json (newe
 
 ## Palette change (06.12, owner)
 From now on reels use a RED + WHITE palette: red #C8102E (deep #9E0B22), white #FFFFFF / snow #F7F7F7, gold #E5C46B only as a small accent. No green backgrounds, no green frame stripes (candy-cane red/white frame instead). Supersedes the red/green/white/gold holiday palette above.
+Exception (owner): Christmas trees / fir branches stay natural green. Only trees are green; everything else red + white.
