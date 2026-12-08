@@ -44,6 +44,6 @@ bg("bg_day.jpg",14.6,19.8,.35)
 a(f'<div class="phone" style="{win(14.8,19.6,.5)}"><img src="day_{L}.png"></div>')
 txt(14.8,19.6,110,T['h4'],"t sm");txt(15.6,19.6,1700,T['h4b'],"t xs")
 # end
-a(f'<div class="end" style="{win(19.5,24,.6,False)}"><img class="lg" src="logo-512.png"><div class="e1">{T["e1"]}</div><div class="e2">{T["e2"]}</div><div class="url">mafia-benzogames.pages.dev</div><div class="e3">{T["e3"]}</div><div class="by">by VA Corporation</div></div>')
+a(f'<div class="end" style="{win(19.5,24,.6,False)}"><img class="lg" src="logo-512.png"><div class="e1">{T["e1"]}</div><div class="e2">{T["e2"]}</div><div class="url">benzogames.com</div><div class="e3">{T["e3"]}</div><div class="by">by VA Corporation</div></div>')
 css=open('style.css').read()
 open(f'reel_{L}.html','w').write(f'<!DOCTYPE html><html><head><meta charset="utf-8"><style>{css}{"".join(kf)}</style></head><body>{"".join(H)}<div class="frame"></div></body></html>')

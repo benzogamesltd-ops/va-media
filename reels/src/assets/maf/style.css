@@ -13,7 +13,7 @@ body{width:1080px;height:1920px;overflow:hidden;position:relative;background:#14
 .lg{position:absolute;left:340px;top:150px;width:400px;height:400px;filter:drop-shadow(0 0 60px rgba(255,215,120,.7))}
 .e1{position:absolute;left:0;right:0;top:600px;font:900 140px/1 Montserrat;text-shadow:0 6px 30px rgba(0,0,0,.35)}.e1 span{display:inline-block;font-size:66px;letter-spacing:10px;background:#fff;color:#C8102E;border-radius:50px;padding:8px 40px;margin-top:14px}
 .e2{position:absolute;left:60px;right:60px;top:960px;font:800 56px/1.2 Inter,Arial}
-.url{position:absolute;left:90px;right:90px;top:1150px;font:900 50px Montserrat;background:#fff;color:#C8102E;border-radius:60px;padding:24px 0}
+.url{position:absolute;left:150px;right:150px;top:1150px;font:900 64px Montserrat;background:#fff;color:#C8102E;border-radius:60px;padding:24px 0}
 .e3{position:absolute;left:60px;right:60px;top:1330px;font:900 70px/1.1 Montserrat;color:#FFE08A}
 .by{position:absolute;left:0;right:0;top:1640px;font:700 40px Inter;opacity:.9}
 .frame{position:absolute;inset:0;border:16px solid transparent;border-image:repeating-linear-gradient(45deg,#C8102E 0 40px,#fff 40px 80px) 16;pointer-events:none;z-index:50}
