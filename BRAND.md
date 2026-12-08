@@ -125,3 +125,8 @@ Exception (owner): Christmas trees / fir branches stay natural green. Only trees
 
 ## QA rule (08.12)
 Zoom into every generated image before rendering: phone screens, signs, calendars. AI images invent text and dates (e.g. "2023" on a phone). Remove or replace any stray text/date; dates must never contradict the current year.
+
+## Covers & BenzoGames logo (08.12, owner)
+- Frame 0 of every reel must already show the full hook, the main picture and the logo (no fade-in from an empty/red frame): TikTok/IG use the first frame as the cover.
+- Always pass a cover too: TikTok via Metricool videoThumbnailUrl (covers/<file>.jpg), Instagram via cover_url.
+- BenzoGames logo: brand/benzogames-logo.svg (flame + gamepad, BENZO / GAMES). Put it small at top centre on game reels (benzogames.com, Mafia Online, Kulak Kombat).
