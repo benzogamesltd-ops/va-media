@@ -1,29 +1,28 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1200" width="1200" height="1200">
 <defs>
- <linearGradient id="red" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF3B4E"/><stop offset=".55" stop-color="#C8102E"/><stop offset="1" stop-color="#7A0A1C"/></linearGradient>
- <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF4C2"/><stop offset=".5" stop-color="#F3CC5E"/><stop offset="1" stop-color="#B8861E"/></linearGradient>
- <radialGradient id="bg" cx=".5" cy=".38" r=".7"><stop offset="0" stop-color="#2A1240"/><stop offset=".6" stop-color="#120A24"/><stop offset="1" stop-color="#07050F"/></radialGradient>
- <linearGradient id="flame" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#C8102E"/><stop offset=".5" stop-color="#FF5A2A"/><stop offset="1" stop-color="#FFD45A"/></linearGradient>
- <filter id="glow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="18" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF6CF"/><stop offset=".35" stop-color="#F5D36B"/><stop offset=".6" stop-color="#C9962A"/><stop offset=".8" stop-color="#F0C95A"/><stop offset="1" stop-color="#8A5D12"/></linearGradient>
+ <linearGradient id="goldh" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF1B8"/><stop offset=".5" stop-color="#D9A93A"/><stop offset="1" stop-color="#8A5D12"/></linearGradient>
+ <linearGradient id="silver" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".45" stop-color="#D7DCE3"/><stop offset=".55" stop-color="#9AA3AF"/><stop offset=".8" stop-color="#E8ECF1"/><stop offset="1" stop-color="#7C8592"/></linearGradient>
+ <radialGradient id="bg" cx=".5" cy=".38" r=".7"><stop offset="0" stop-color="#23232B"/><stop offset=".6" stop-color="#131318"/><stop offset="1" stop-color="#08080B"/></radialGradient>
+ <linearGradient id="flame" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#8A5D12"/><stop offset=".45" stop-color="#E0AE3E"/><stop offset="1" stop-color="#FFF4C8"/></linearGradient>
+ <filter id="glow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="16" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
 </defs>
 <circle cx="600" cy="600" r="590" fill="url(#bg)"/>
-<circle cx="600" cy="600" r="560" fill="none" stroke="url(#gold)" stroke-width="16"/>
-<circle cx="600" cy="600" r="530" fill="none" stroke="#C8102E" stroke-width="6" stroke-dasharray="4 22" stroke-linecap="round"/>
-<!-- flame / fuel drop -->
+<circle cx="600" cy="600" r="562" fill="none" stroke="url(#goldh)" stroke-width="18"/>
+<circle cx="600" cy="600" r="534" fill="none" stroke="url(#silver)" stroke-width="5"/>
+<circle cx="600" cy="600" r="516" fill="none" stroke="#C9CED6" stroke-opacity=".5" stroke-width="4" stroke-dasharray="3 20" stroke-linecap="round"/>
 <g filter="url(#glow)" transform="translate(600 430)">
- <path d="M0 -300 C 60 -200 190 -110 190 40 C 190 160 105 240 0 240 C -105 240 -190 160 -190 40 C -190 -60 -120 -120 -80 -200 C -60 -130 -20 -100 10 -95 C -20 -170 -10 -240 0 -300 Z" fill="url(#flame)"/>
- <path d="M0 -40 C 40 10 95 50 95 110 C 95 165 52 200 0 200 C -52 200 -95 165 -95 110 C -95 60 -55 30 -35 -10 C -20 20 -5 35 10 38 C -5 10 -5 -15 0 -40 Z" fill="#FFE9A0"/>
- <!-- gamepad buttons -->
- <g transform="translate(0 120)">
-  <rect x="-62" y="-14" width="56" height="28" rx="8" fill="#7A0A1C"/><rect x="-48" y="-28" width="28" height="56" rx="8" fill="#7A0A1C"/>
-  <circle cx="34" cy="-12" r="13" fill="#7A0A1C"/><circle cx="58" cy="12" r="13" fill="#7A0A1C"/>
+ <path d="M0 -300 C 60 -200 190 -110 190 40 C 190 160 105 240 0 240 C -105 240 -190 160 -190 40 C -190 -60 -120 -120 -80 -200 C -60 -130 -20 -100 10 -95 C -20 -170 -10 -240 0 -300 Z" fill="url(#flame)" stroke="#FFF1B8" stroke-width="4"/>
+ <path d="M0 -40 C 40 10 95 50 95 110 C 95 165 52 200 0 200 C -52 200 -95 165 -95 110 C -95 60 -55 30 -35 -10 C -20 20 -5 35 10 38 C -5 10 -5 -15 0 -40 Z" fill="url(#silver)" stroke="#6B7380" stroke-width="3"/>
+ <g transform="translate(0 120)" fill="#2B2F36">
+  <rect x="-62" y="-14" width="56" height="28" rx="8"/><rect x="-48" y="-28" width="28" height="56" rx="8"/>
+  <circle cx="34" cy="-12" r="13"/><circle cx="58" cy="12" r="13"/>
  </g>
 </g>
-<!-- wordmark -->
 <g font-family="Russo One, Montserrat, Arial Black, sans-serif" text-anchor="middle">
- <text x="600" y="855" font-size="196" font-weight="900" fill="#000" opacity=".55" transform="translate(0 10)">BENZO</text>
- <text x="600" y="855" font-size="196" font-weight="900" fill="url(#gold)" stroke="#5A3A00" stroke-width="6" paint-order="stroke">BENZO</text>
- <rect x="330" y="895" width="540" height="110" rx="55" fill="url(#red)" stroke="#fff" stroke-width="8"/>
- <text x="600" y="978" font-size="82" font-weight="900" fill="#fff" letter-spacing="16">GAMES</text>
+ <text x="600" y="865" font-size="196" font-weight="900" fill="#000" opacity=".6">BENZO</text>
+ <text x="600" y="855" font-size="196" font-weight="900" fill="url(#silver)" stroke="#3A3F47" stroke-width="7" paint-order="stroke">BENZO</text>
+ <rect x="330" y="895" width="540" height="110" rx="55" fill="url(#gold)" stroke="url(#silver)" stroke-width="8"/>
+ <text x="600" y="978" font-size="82" font-weight="900" fill="#2A1A00" letter-spacing="16">GAMES</text>
 </g>
 </svg>
