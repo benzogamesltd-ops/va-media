@@ -1,6 +1,12 @@
 import sys
 L=sys.argv[1]
-T={'en':dict(
+T={'de':dict(
+ h1='<span style="font-size:82px">Einer deiner Freunde<br>ist die <b class="gold">MAFIA</b> 🕵️</span>',h1b='Findest du heraus, wer?',
+ h2='<b class="gold">12 Rollen</b><br>Don · Arzt · Kommissar<br>Wahnsinniger · Schöne…',
+ h3='🌙 Die Stadt schläft ein…<br>die Mafia wählt ein Opfer',
+ h4='☀️ Tag: diskutieren,<br>abstimmen, <b class="gold">Mafia finden</b>',h4b='Mit Freunden oder Bots · DE·EN·RU',
+ e1='MAFIA<br><span>ONLINE</span>',e2='Kostenlos im Browser<br>Ohne Download',e3='Wer ist die Mafia<br>unter deinen Freunden? 👇'),
+ 'en':dict(
  h1='One of your friends<br>is the <b class="gold">MAFIA</b> 🕵️',h1b='Can you find out who?',
  h2='<b class="gold">12 roles</b><br>Don · Doctor · Detective<br>Maniac · Beauty…',
  h3='🌙 The city falls asleep…<br>the mafia picks a victim',
