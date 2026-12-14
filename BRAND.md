@@ -133,3 +133,24 @@ Zoom into every generated image before rendering: phone screens, signs, calendar
 
 ## Music rotation (14.12, owner)
 Every reel gets a NEW track from music/CATALOG.md (pick by mood), never the same as the last reels; after the whole list is used, start again. Record each use in music/USED.md. Align the track's big hit with the key moment.
+
+## Creative variety (14.12, owner) — overrides older single-style rules
+Every reel must differ from the previous 3 in FORMAT, VISUAL STYLE and PALETTE. Use imagination; think like a viral creator, not a corporate ad.
+
+People: smiling, warm, natural and relaxed (laughing, winking, high-five, thumbs up, dancing). NEVER a hand raised to the head/temple, salutes, military/police-like poses, stiff "standing to attention" or angry faces. Check every generated image for this before rendering.
+
+Formats to rotate (pick one that was not used in the last 5 reels):
+1. POV ("POV: your shop gets 300 messages on Dec 23") with a twist ending.
+2. This vs That / Shop A vs Shop B (side by side, winner at the end).
+3. Before → After (messy old website → new site; chaos → calm with AI agent).
+4. Setup → flip at the end (payoff in the last 3 s; the whole video builds to it).
+5. Meme parody of a known format (e.g. "cool guys don't look at explosions", "this is your sign to…", "2027 will be my year"), always with our own picture and text.
+6. Fake reply-to-comment ("@user asked: can AI answer my customers at night?") answered by a short story.
+7. Countdown / list ("3 signs your business needs an AI agent").
+8. Mini-sitcom with a recurring character (Santa, the bakery owner, the tree farmer, the Mafia Don) — continue a character's story.
+9. Satisfying build (site builds itself block by block, bot answers message after message).
+10. Quiz / guess ("Which shop had the AI agent?") — answer at the end, ask to comment.
+
+Visual styles to rotate: cinematic photoreal; bright pastel daylight; neon night city; clean minimal white studio; warm cozy golden hour; retro 70s film grain; snowy fairy-tale; luxury black & gold; playful bold pop colours.
+Palettes to rotate: red+white (Christmas only, until ~8 Jan; trees green); black+gold; navy+gold; white+mint; pastel pink+lilac; teal+orange; deep purple+neon cyan; cream+terracotta. Text colours must keep high contrast.
+Before choosing, look at the last 3 files in reels/ and covers/ and pick a different format, style and palette.
