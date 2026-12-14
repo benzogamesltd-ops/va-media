@@ -130,3 +130,6 @@ Zoom into every generated image before rendering: phone screens, signs, calendar
 - Frame 0 of every reel must already show the full hook, the main picture and the logo (no fade-in from an empty/red frame): TikTok/IG use the first frame as the cover.
 - Always pass a cover too: TikTok via Metricool videoThumbnailUrl (covers/<file>.jpg), Instagram via cover_url.
 - BenzoGames logo: brand/benzogames-logo.svg (flame + gamepad, BENZO / GAMES). Put it small at top centre on game reels (benzogames.com, Mafia Online, Kulak Kombat).
+
+## Music rotation (14.12, owner)
+Every reel gets a NEW track from music/CATALOG.md (pick by mood), never the same as the last reels; after the whole list is used, start again. Record each use in music/USED.md. Align the track's big hit with the key moment.
