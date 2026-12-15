@@ -154,3 +154,12 @@ Formats to rotate (pick one that was not used in the last 5 reels):
 Visual styles to rotate: cinematic photoreal; bright pastel daylight; neon night city; clean minimal white studio; warm cozy golden hour; retro 70s film grain; snowy fairy-tale; luxury black & gold; playful bold pop colours.
 Palettes to rotate: red+white (Christmas only, until ~8 Jan; trees green); black+gold; navy+gold; white+mint; pastel pink+lilac; teal+orange; deep purple+neon cyan; cream+terracotta. Text colours must keep high contrast.
 Before choosing, look at the last 3 files in reels/ and covers/ and pick a different format, style and palette.
+
+## Site name on first AND last frame (15.12, owner)
+Every reel shows the website address on frame 0 (it is the cover) AND on the final card:
+- first frame: a clean pill/badge with the address, top or bottom-centre, readable (≥44 px, high contrast), not covering faces;
+- last 3–4 s: big address on the end card.
+Addresses (change only here when a domain changes):
+- SITE_VA = va-corporation.github.io   ← NEW DOMAIN coming 16.12.2026: replace here as soon as the owner connects it
+- SITE_GAMES = benzogames.com
+Services/AI/websites/bots/SMM reels use SITE_VA; game reels use SITE_GAMES.
