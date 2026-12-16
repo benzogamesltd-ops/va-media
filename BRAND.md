@@ -110,7 +110,7 @@ Approved price list: **PRICES.md** in this repo. When anyone asks about price/co
 - TikTok: always add music from TikTok's licensed library (autoAddMusic) — music is required there.
 
 ## Site rule (05.12)
-Every published reel is added to va-corporation.github.io videos/data.json (newest first) and the site rebuilt with tools/build.py: it appears in the AI video agent section strip, the phone mock-up and /videos/.
+Every published reel is added to videos/data.json in the repo va-corporation/va-corporation.github.io (site: vacorpai.com) (newest first) and the site rebuilt with tools/build.py: it appears in the AI video agent section strip, the phone mock-up and /videos/.
 
 ## Pacing rule (06.12, owner)
 - Reel length: minimum 20 s (20-25 s).
@@ -160,6 +160,6 @@ Every reel shows the website address on frame 0 (it is the cover) AND on the fin
 - first frame: a clean pill/badge with the address, top or bottom-centre, readable (≥44 px, high contrast), not covering faces;
 - last 3–4 s: big address on the end card.
 Addresses (change only here when a domain changes):
-- SITE_VA = va-corporation.github.io   ← NEW DOMAIN coming 16.12.2026: replace here as soon as the owner connects it
+- SITE_VA = vacorpai.com   (connected 16.12.2026; old va-corporation.github.io redirects here)
 - SITE_GAMES = benzogames.com
 Services/AI/websites/bots/SMM reels use SITE_VA; game reels use SITE_GAMES.
